@@ -12,6 +12,13 @@ terraform {
 variable "account_id" {
   description = "The only account this may run in."
   type        = string
+  default     = "497287665565"
+}
+
+variable "region" {
+  description = "AWS region for all resources"
+  type        = string
+  default     = "us-west-2"
 }
 
 variable "message" {
@@ -19,8 +26,9 @@ variable "message" {
   default = "Hello from TerraPilot"
 }
 
-# The region comes from AWS_REGION and the credentials from the workspace's role.
+# Credentials come from TerraPilot's AWS role.
 provider "aws" {
+  region              = var.region
   allowed_account_ids = [var.account_id]
 }
 
