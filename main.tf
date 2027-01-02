@@ -23,7 +23,7 @@ variable "region" {
 
 variable "message" {
   type    = string
-  default = "Hello from a pull request"
+  default = "Hello from EC2"
 }
 
 # Credentials come from TerraPilot's AWS role.
